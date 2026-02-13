@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinki Kumari - PHP & Laravel Developer</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#000;
+    color:white;
+}
+
+section{
+    padding:60px 20px;
+}
+
+/* ================= NAVBAR ================= */
+
+nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:15px 40px;
+}
+
+nav img{
+    height:100px;
+    margin-bottom: 20px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin:0 15px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:20px;
+    position:relative;
+}
+
+nav ul li a::after{
+    content:"";
+    height:3px;
+    width:0%;
+    background:crimson;
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    transition:.4s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+.icons a{
+    color:white;
+    font-size:22px;
+    margin-left:15px;
+    transition:0.3s;
+}
+
+.icons a:hover{
+    color:crimson;
+}
+
+/* ================= HERO ================= */
+
+.hero-container{
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    flex-wrap:wrap;
+}
+
+.profile img{
+    width:360px;
+    height:360px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.info{
+    max-width:500px;
+    text-align:center;
+}
+
+.info h1{
+    font-size:2.8rem;
+    margin-bottom:15px;
+}
+
+.typing{
+    font-size:22px;
+    font-weight:bold;
+    color:crimson;
+    margin-bottom:15px;
+}
+
+@keyframes typing {
+0%{width: 0;}
+20%{width: 27ch;}
+40%{width: 27ch;}
+50%{width: 0;}
+60%{width: 0;}
+80%{width: 26ch;}
+100%{width: 26ch;}
+}
+
+.info p{
+    line-height:1.6;
+}
+
+/* ================= HEADINGS ================= */
+
+h1.section-title{
+    text-align:center;
+    color:crimson;
+    margin-bottom:10px;
+}
+
+hr{
+    width:80%;
+    height:5px;
+    background:crimson;
+    border:none;
+    border-radius:5px;
+    margin:0 auto 30px auto;
+}
+
+/* ================= ABOUT ================= */
+
+.about-text{
+    width:80%;
+    margin:auto;
+    text-align:justify;
+}
+
+.about-text ul{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    margin-top:15px;
+}
+
+.about-text ul li{
+    list-style:none;
+    background:rgba(220,20,60,0.2);
+    padding:8px 12px;
+    border-radius:5px;
+}
+
+/* ================= SKILLS ================= */
+
+.skill-outer{
+    width:80%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    height:80%;
+}
+
+.skill-box{
+    height:200px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    background:linear-gradient(45deg, crimson, rgba(71,6,150,0.5));
+    transition:0.3s;
+}
+
+.skill-box:hover{
+    transform:translateY(-5px);
+}
+
+.skill-box img{
+    width:50%;
+    border-radius: 10px;
+}
+
+/* ================= SERVICES ================= */
+
+.services-inner{
+    width:80%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.service-box{
+    background:linear-gradient(45deg, crimson, rgba(71,6,150,0.5));
+    padding:15px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+    height: 200px;
+}
+
+.service-box:hover{
+    transform:translateY(-5px);
+}
+
+.service-box h2{
+    margin-bottom:10px;
+    font-size: 20px;
+}
+.service-box p{
+    line-height:1.6;
+}      
+
+/* ================= CONTACT ================= */
+
+.contact{
+    text-align:center;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+nav{
+    flex-direction:column;
+}
+
+nav ul{
+    flex-direction:column;
+    margin:10px 0;
+}
+
+.hero-container{
+    flex-direction:column;
+}
+
+.skill-outer{
+    grid-template-columns:2fr;
+}
+
+.services-inner{
+    grid-template-columns:1fr;
+}
+
+}
+
+
+.contact-section{
+    background:#060606;
+    width: 100%;
+}
+
+.contact-container{
+    width:70%;
+    margin:auto;
+    display:flex;
+    background:#565960;
+    border-radius:5px;
+    overflow:hidden;
+}
+
+/* LEFT SIDE */
+.contact-left{
+    flex:1;
+    padding:40px;
+    color:white;
+}
+
+.contact-left h2{
+    margin-bottom:20px;
+}
+
+.contact-left p{
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+/* RIGHT SIDE */
+.contact-right{
+    flex:1;
+    padding:40px;
+    background:#2d323c;
+}
+
+.input-row{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.input-row input{
+    flex:1;
+    padding:10px;
+    border:none;
+    outline:none;
+    background:#dcdcdc;
+}
+
+textarea{
+    width:100%;
+    height:120px;
+    padding:10px;
+    border:none;
+    outline:none;
+    background:#dcdcdc;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    background:#f05c4f;
+    border:none;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#e14b3f;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .contact-container{
+        flex-direction:column;
+    }
+
+    .input-row{
+        flex-direction:column;
+    }
+}
+
+
+
+
+
+
+
+footer{
+    background:#111;
+    padding:40px 20px 10px 20px;
+    margin-top:50px;
+}
+
+.footer-container{
+    width:80%;
+    margin:auto;
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.footer-box{
+    flex:1;
+    min-width:250px;
+}
+
+.footer-box h2{
+    color:crimson;
+    margin-bottom:15px;
+}
+
+.footer-box p{
+    line-height:1.6;
+    font-size:14px;
+}
+
+.footer-box ul{
+    list-style:none;
+}
+
+.footer-box ul li{
+    margin-bottom:8px;
+}
+
+.footer-box ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.footer-box ul li a:hover{
+    color:crimson;
+}
+
+.copyright{
+    text-align:center;
+    margin-top:30px;
+    padding-top:15px;
+    border-top:1px solid #333;
+    font-size:14px;
+    color:#aaa;
+}
+
+h2.section-title{
+    text-align:center;
+    color:crimson;
+    margin-bottom:10px;
+}
+
+hr{
+    width:80%;
+    height:5px;
+    background:crimson;
+    border:none;
+    border-radius:5px;
+    margin:0 auto 30px auto;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<nav>
+    <img src="images/Pinki-removebg-preview.png" alt="Logo">
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skill">Skills</a></li>
+        <li><a href="#service">Services</a></li>
+        <li><a href="#Contact">Contact</a></li>
+    </ul>
+
+    <div class="icons">
+        <a href="#"><i class="bi bi-linkedin"></i></a>
+        <a href="#"><i class="bi bi-github"></i></a>
+        <a href="#"><i class="bi bi-whatsapp"></i></a>
+    </div>
+</nav>
+
+<!-- ================= HOME ================= -->
+
+<section id="home">
+    <div class="hero-container">
+        <div class="profile">
+            <img src="images/pi.png" alt="Pinki Profile">
+        </div>
+
+        <div class="info">
+            <h1>Hey, I'm Pinki Kumari</h1>
+            <div class="typing">PHP & Laravel Developer</div>
+            <p>
+                I am a passionate PHP & Laravel Developer with hands-on experience 
+                in building dynamic web applications using MySQL, HTML, CSS and Laravel MVC.
+                I love writing clean, efficient and scalable backend code.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+
+<section id="about">
+    <h1 class="section-title">About Me</h1>
+    <hr>
+    <div class="about-text">
+        <p>
+            I am a Computer Science & Engineering diploma graduate with strong 
+            interest in backend development. I have developed projects like 
+            Student Result Management System with login, CRUD operations and database connectivity.
+        </p>
+
+        <ul>
+            <li>Team Work</li>
+            <li>Communication</li>
+            <li>PHP Development</li>
+            <li>Laravel MVC</li>
+            <li>Problem Solving</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+
+<section id="skill">
+    <h1 class="section-title">My Skills</h1>
+    <hr>
+    <div class="skill-outer">
+        <div class="skill-box"><img src="images/php.jpeg"></div>
+        <div class="skill-box"><img src="images/laravel.png"></div>
+        <div class="skill-box"><img src="images/js.jpeg"></div>
+        <div class="skill-box"><img src="images/bt.jpeg"></div>
+        <div class="skill-box"><img src="images/java.png"></div>
+        <div class="skill-box"><img src="images/node.jpeg"></div>
+    </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+
+<section id="service">
+    <h1 class="section-title">Services</h1>
+    <hr>
+    <div class="services-inner">
+        <div class="service-box">
+            <h2>Web Development</h2>
+            <p>Responsive and dynamic website development using PHP & Laravel.</p>
+        </div>
+        <div class="service-box">
+            <h2>Backend Development</h2>
+            <p>Database connectivity, CRUD operations and secure authentication system.</p>
+        </div>
+        <div class="service-box">
+            <h2>Database Management</h2>
+            <p>Efficient MySQL database design and management.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+
+<h2 class="section-title">Contact</h2>
+
+    <hr>
+<section class="contact-section">
+    
+    <div class="contact-container">
+
+        <!-- Left Side -->
+        <div class="contact-left">
+            <h2>Contact Info</h2>
+
+            <p>📞 +1 (234) 567-8910</p>
+            <p>✉ contact@yourmail.com</p>
+            <p>📍 203, Envato Labs, Behind Alis Steet, Australia</p>
+        </div>
+
+        <!-- Right Side -->
+        <div class="contact-right">
+            <form>
+                <div class="input-row">
+                    <input type="text" placeholder="Enter your Name">
+                    <input type="email" placeholder="Enter a valid email address">
+                </div>
+
+                <textarea placeholder="Enter your message"></textarea>
+
+                <button type="submit">SUBMIT</button>
+            </form>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- footer section -->
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+    <div class="footer-container">
+
+        <!-- Footer Box 1 -->
+        <div class="footer-box">
+            <h2>Pinki Kumari</h2>
+            <p>
+                Passionate PHP & Laravel Developer focused on building 
+                dynamic and secure web applications.
+            </p>
+        </div>
+
+        <!-- Footer Box 2 -->
+        <div class="footer-box">
+            <h2>Quick Links</h2>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skill">Skills</a></li>
+                <li><a href="#service">Services</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+
+        <!-- Footer Box 3 -->
+        <div class="footer-box">
+            <h2>Contact Info</h2>
+            <p>Email: pinkikumari@email.com</p>
+            <p>Phone: +91 9876543210</p>
+            <p>Location: India</p>
+        </div>
+
+    </div>
+
+    <!-- Copyright -->
+    <div class="copyright">
+        © 2026 Pinki Kumari | All Rights Reserved
+    </div>
+</footer>
+
+ <!-- footer end -->
+
+
+</body>
+</html>
+
+
+
+<!-- pin143@ -->
